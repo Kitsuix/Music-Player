@@ -1,0 +1,42 @@
+{
+  "name": "local-music-player-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A Spotify-inspired local music player built with Electron and React.",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "electron": "electron .",
+    "start": "concurrently -k \"npm run dev -- --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && set VITE_DEV_SERVER_URL=http://127.0.0.1:5173&& electron .\"",
+    "app": "npm run build && electron .",
+    "build": "vite build --base ./",
+    "preview": "vite preview",
+    "test": "node --test",
+    "icons": "node scripts/generate-icon.mjs",
+    "package:win": "npm run icons && npm run build && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "howler": "^2.2.4",
+    "lucide-react": "^0.468.0",
+    "music-metadata": "^10.5.1",
+    "vite": "^6.0.3",
+    "wait-on": "^8.0.1"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.localmusicplayer.app",
+    "productName": "Local Music Player",
+    "files": ["dist/**/*", "electron/**/*", "assets/icon.png", "assets/kitsune-mark.png", "package.json"],
+    "directories": { "output": "release" },
+    "win": { "target": "nsis", "icon": "assets/icon.ico", "signAndEditExecutable": false },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
