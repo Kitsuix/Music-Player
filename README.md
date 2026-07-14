@@ -27,7 +27,7 @@ The running app stores library metadata and settings locally in Electron/Chromiu
 
 ```bash
 git clone https://github.com/Kitsuix/Music-Player.git
-cd Music Player
+cd Music-Player
 npm install
 npm start
 ```
